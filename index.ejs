@@ -1,0 +1,42 @@
+<%- include("partials/header", { activePage }) %>
+
+<div class="page-head">
+  <span class="badge">Home</span>
+  <h1>Welcome to my Blog</h1>
+  <p class="muted">
+    A lightweight Express + EJS app I built to practice backend fundamentals and ship clean UI fast.
+  </p>
+</div>
+
+<section class="card">
+  <h2>Timeline</h2>
+  <p class="muted">Log what you’re building/learning. New entries appear at the top.</p>
+
+  <form class="form" action="/timeline" method="POST">
+    <label class="label" for="text">New update</label>
+    <textarea id="text" class="textarea" name="text" placeholder="e.g., Implemented quote form + POST route..." required></textarea>
+    <button class="btn btn--primary" type="submit">Add update</button>
+  </form>
+</section>
+
+<hr class="sep" />
+
+<section class="stack">
+  <% if (!timeline || timeline.length === 0) { %>
+    <p class="muted">No timeline entries yet. Add your first update above.</p>
+  <% } else { %>
+    <% timeline.forEach(item => { %>
+      <article class="timeline-item">
+        <div class="timeline-dot" aria-hidden="true"></div>
+        <div class="timeline-body">
+          <p class="timeline-text"><%= item.text %></p>
+          <div class="timeline-meta">
+            <small><%= item.createdAt.toLocaleString() %></small>
+          </div>
+        </div>
+      </article>
+    <% }) %>
+  <% } %>
+</section>
+
+<%- include("partials/footer") %>

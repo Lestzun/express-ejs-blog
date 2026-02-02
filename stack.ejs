@@ -1,0 +1,24 @@
+<%- include("partials/header.ejs") %>
+<!-- stack showcase-->
+<div class="page-head">
+  <span class="badge">Stack</span>
+  <h1>Stack Showcase</h1>
+  <p class="muted">What I used to build this blog app (and why).</p>
+</div>
+
+<section class="stack-showcase">
+  <% stack.forEach(item => { %>
+    <article class="stack-card">
+      <div class="stack-logo">
+        <img src="<%= item.logo %>" alt="<%= item.name %> logo" loading="lazy" />
+      </div>
+
+      <div class="stack-body">
+        <h2 class="stack-title"><%= item.name %></h2>
+        <p class="stack-desc"><%= item.desc %></p>
+      </div>
+    </article>
+  <% }) %>
+</section>
+
+<%- include("partials/footer.ejs") %>

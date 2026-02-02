@@ -1,0 +1,38 @@
+<%- include("partials/header.ejs") %>
+<!--quotes.ejs with form + list rendering-->
+<div class="page-head">
+  <span class="badge">Quotes</span>
+  <h1>Inspiring Quotes</h1>
+  <p class="muted">Add a quote + author. New ones show up at the top.</p>
+</div>
+
+<section class="card">
+  <h2>Add a new quote</h2>
+
+  <form class="form" action="/quotes" method="POST">
+    <label class="label" for="quote">Quote</label>
+    <textarea id="quote" class="textarea" name="quote" placeholder="Type the quote..." required></textarea>
+
+    <label class="label" for="author">Author</label>
+    <input id="author" class="input" type="text" name="author" placeholder="Who said it? (optional)" />
+
+    <button class="btn btn--primary" type="submit">Add Quote</button>
+  </form>
+</section>
+
+<hr class="sep" />
+
+<section class="stack">
+  <% if (!quotes || quotes.length === 0) { %>
+    <p class="muted">No quotes yet. Add your first one above.</p>
+  <% } else { %>
+    <% quotes.forEach(q => { %>
+      <div class="quote">
+        <blockquote><%= q.text %></blockquote>
+        <div class="byline">— <%= q.author %></div>
+      </div>
+    <% }) %>
+  <% } %>
+</section>
+
+<%- include("partials/footer.ejs") %>

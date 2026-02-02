@@ -1,0 +1,93 @@
+<%- include("partials/header.ejs") %>
+<!--My profile-like about me-->
+<div class="page-head">
+  <span class="badge">About</span>
+  <h1>Lester Zuniga</h1>
+  <p class="muted">
+    Backend-focused builder learning fullstack — shipping clean, usable apps with modern tools.
+  </p>
+</div>
+
+<section class="about-grid">
+  <!-- Profile card -->
+  <div class="card about-card">
+    <div class="about-top">
+      <div class="avatar" aria-hidden="true">LZ</div>
+      <div>
+        <h2 class="about-name">Lester Zuniga</h2>
+        <p class="about-title">Node.js • Express • EJS • Fullstack-in-progress</p>
+        <div class="about-actions">
+          <a class="btn btn--primary" href="<%= links.github %>" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn" href="<%= links.linkedin %>" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn" href="mailto:<%= links.email %>">Email</a>
+        </div>
+      </div>
+    </div>
+
+    <hr class="sep" />
+
+    <div class="about-sections">
+      <div>
+        <h3 class="about-h3">Why I built this</h3>
+        <p>
+          I built this blog project to demonstrate practical backend skills: routing, middleware,
+          server-side rendering with EJS, and CRUD-style workflows without a database.
+        </p>
+        <p class="muted">
+          I use tools like ChatGPT for speed on boilerplate, but I focus on understanding the logic,
+          data flow, and how the server actually works.
+        </p>
+      </div>
+
+      <div>
+        <h3 class="about-h3">What this app demonstrates</h3>
+        <ul class="about-list">
+          <li>Express routing (GET/POST) + request/response flow</li>
+          <li>EJS templates + partials for reusable layout</li>
+          <li>In-memory data structures (no DB) + predictable state updates</li>
+          <li>Clean UI structure + reusable CSS system</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Details / resume -->
+  <div class="card about-side">
+    <h2>Contact & Links</h2>
+    <div class="kv">
+      <div class="kv-row">
+        <span class="kv-k">Email</span>
+        <span class="kv-v"><a href="mailto:<%= links.email %>"><%= links.email %></a></span>
+      </div>
+      <div class="kv-row">
+        <span class="kv-k">GitHub</span>
+        <span class="kv-v"><a href="<%= links.github %>" target="_blank" rel="noopener"><%= links.github %></a></span>
+      </div>
+      <div class="kv-row">
+        <span class="kv-k">LinkedIn</span>
+        <span class="kv-v"><a href="<%= links.linkedin %>" target="_blank" rel="noopener"><%= links.linkedin %></a></span>
+      </div>
+      <div class="kv-row">
+        <span class="kv-k">Resume</span>
+        <span class="kv-v"><a href="<%= links.resume %>" target="_blank" rel="noopener">View resume</a></span>
+      </div>
+    </div>
+
+    <hr class="sep" />
+
+    <h2>Currently learning</h2>
+    <div class="chip-row">
+      <span class="chip">Fullstack patterns</span>
+      <span class="chip">REST & APIs</span>
+      <span class="chip">Auth basics</span>
+      <span class="chip">Deployment</span>
+      <span class="chip">Testing</span>
+    </div>
+
+    <div class="footer-note muted">
+      © <%= year %> • Built with Node, Express, and EJS
+    </div>
+  </div>
+</section>
+
+<%- include("partials/footer.ejs") %>
